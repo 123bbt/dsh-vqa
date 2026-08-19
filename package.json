@@ -1,0 +1,63 @@
+{
+  "name": "@dsh-external/dsh-vqa",
+  "version": "0.1.0",
+  "description": "VQA 项目效果检查插件：通过 MiMo v2.5（或任意 OpenAI 兼容多模态端点）对项目截图/图片进行视觉问答检查，内置无头 Chrome 截图工具与报告落盘。",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "license": "BSD-3-Clause",
+  "dshx": {
+    "contributes": {
+      "tools": [
+        "vqa_check",
+        "vqa_screenshot",
+        "vqa_history",
+        "vqa_compare"
+      ],
+      "skills": []
+    }
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc <2",
+    "@deepseek-ai/schemastery": ">=3.18.1 <4",
+    "@deepseek-ai/dsh-client-ui-primitives": "*",
+    "@deepseek-ai/dsh-client-ui-settings": "*",
+    "@deepseek-ai/dsh-client-web-react": "*",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.13.3",
+    "@deepseek-ai/cordis": "4.0.1",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "3.18.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

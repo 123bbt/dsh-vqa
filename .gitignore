@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 构建产物（lib 为 tsc 输出，不入库；files 已含 lib 供 npm pack）
+lib/
+*.tsbuildinfo
+
+# 自检产物
+selftest/shot.png
+selftest/*.log
+
+# 运行时
+*.log
+debug.log
